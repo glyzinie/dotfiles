@@ -225,6 +225,14 @@ export CORRECT_IGNORE='_*'
 export CORRECT_IGNORE_FILE='.*'
 # }}}
 # Func {{{
+__zcompile() {
+	local source_file="$1"
+	[[ -f "$source_file" ]] || return 0
+	if [[ "$source_file" -nt "$source_file.zwc" || ! -f "$source_file.zwc" ]]; then
+		zcompile "$source_file"
+	fi
+}
+
 showopt() {
 	set -o | sed -e 's/^no\(.*\)on$/\1  off/' -e 's/^no\(.*\)off$/\1  on/'
 }
@@ -248,13 +256,14 @@ g() {
 }
 # }}}
 # Hist {{{
-[[ -d "$XDG_CACHE_HOME/zsh" ]] || mkdir -p "$XDG_CACHE_HOME/zsh"
 export HISTFILE="$XDG_STATE_HOME/zsh/history"
 export HISTSIZE=10000
 export SAVEHIST=1000000000
 if [ $UID = 0 ]; then
 	unset HISTFILE
 	SAVEHIST=0
+else
+	mkdir -p "${HISTFILE:h}"
 fi
 
 # 同じコマンドをヒストリに残さない
@@ -380,9 +389,9 @@ __magic-abbrev-expand() {
 	local MATCH
 
 	LBUFFER=${LBUFFER%%(#m)[-_a-zA-Z0-9]#}
-	LBUFFER+=${_abbreviations[$MATCH]:-$MATCH}
+		LBUFFER+=${_abbreviations[$MATCH]:-$MATCH}
 
-	zle self-insert
+		zle self-insert
 }
 zle -N __magic-abbrev-expand
 bindkey -M viins " " __magic-abbrev-expand
@@ -434,9 +443,7 @@ plugin-update() {
 		ghq get -u $repo
 
 		local p="$GHQ_ROOT/github.com/$repo/$file"
-		if [[ $p -nt $p.zwc || ! -f $p.zwc  ]]; then
-			zcompile "$p"
-		fi
+		__zcompile "$p"
 	done
 }
 # }}}
@@ -479,15 +486,16 @@ RPROMPT+='${COLOR_5}%m${COLOR_OFF}' # ホスト名
 RPROMPT+='${COLOR_7}:${COLOR_OFF}'
 RPROMPT+='${COLOR_PATH}$(__pathshorten "${PWD/$HOME/~}")${COLOR_OFF}' # ディレクトリ
 # }}}
-if [[ "~/.zshrc" -nt "~/.zshrc.zwc" || ! -f "~/.zshrc.zwc"  ]]; then
-	zcompile ~/.zshrc
+__zcompile "$HOME/.zshrc"
+
+local __compdump="$XDG_CACHE_HOME/zcompdump"
+mkdir -p "${__compdump:h}"
+if [[ -n ${__compdump}(#qN.mh+24) ]]; then
+	compinit -d "$__compdump"
+	__zcompile "$__compdump"
+else
+	compinit -C -d "$__compdump"
 fi
 
-if [[ -n $XDG_CACHE_HOME/zcompdump(#qN.mh+24) ]]; then
-	compinit -d $XDG_CACHE_HOME/zcompdump
-	if [[ "$XDG_CACHE_HOME/zcompdump" -nt "$XDG_CACHE_HOME/zcompdump.zwc" || ! -f "$XDG_CACHE_HOME/zcompdump.zwc" ]]; then
-		zcompile $XDG_CACHE_HOME/zcompdump
-	fi
-else
-	compinit -C -d $XDG_CACHE_HOME/zcompdump
-fi
+# bun completions
+[ -s "/Users/wis/.local/share/bun/_bun" ] && source "/Users/wis/.local/share/bun/_bun"
