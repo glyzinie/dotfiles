@@ -18,7 +18,6 @@ gh
 ghq
 git-delta
 go
-herdr
 hugo
 ipatool
 jq
@@ -30,4 +29,3 @@ tig
 tokei
 uv
 wgcf
-xcodegen

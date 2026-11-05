@@ -5,11 +5,10 @@ balenaetcher
 chatgpt
 discord
 font-plemol-jp-nf
+ghostty
 ghostvm
-google-chrome
-hhkb
+grok-bot
 keepingyouawake
-macs-fan-control
 nvidia-geforce-now
 obsidian
 orion
@@ -17,4 +16,3 @@ secretive
 stats
 sublime-text
 tailscale-app
-visual-studio-code
