@@ -61,7 +61,6 @@ fi
 export GHQ_ROOT="$HOME/.local/src"
 
 # fzf
-# TODO: 調整
 export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
 
 # ---
@@ -84,15 +83,21 @@ export TERMINFO_DIRS="$XDG_DATA_HOME/terminfo:/opt/homebrew/opt/ncurses/share/te
 
 # ---
 
+# t3.code
+export T3CODE_TELEMETRY_ENABLED=false
+export T3CODE_OTEL_SDK_DISABLED=true
+
+# ---
+
 path=(~/.local/bin(N-/) $path ~/.local/share/nvim/mason/bin(N-/))
 # }}}
 # Alias {{{
 # LS
-if (( $+commands[eza] )); then
-	alias ls="eza --group-directories-first --icons auto"
-	alias la="eza -a --group-directories-first --icons auto"
-	alias ll="eza -l --group-directories-first --icons auto --git --time-style=relative"
-	alias lla="eza -la --group-directories-first --icons auto --git --time-style=relative"
+if (( $+commands[lsd] )); then
+	alias ls="lsd --group-directories-first --icon auto --human-readable --almost-all"
+	alias la="lsd --group-directories-first --icon auto --human-readable --almost-all"
+	alias ll="lsd --group-directories-first --icon auto --human-readable --git --long"
+	alias lla="lsd --group-directories-first --icon auto --human-readable --git --almost-all --long"
 else
 	if (( $+commands[sw_vers] )); then
 		alias ls='ls -F -G'

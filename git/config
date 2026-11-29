@@ -1,6 +1,7 @@
 # vim:ft=gitconfig:
 [core]
-	pager = delta
+	pager = moor
+	#pager = less -R
 [user]
 	name = Wis
 	email = 149991443+glyzinie@users.noreply.github.com
@@ -12,12 +13,11 @@
 [help]
 	# type 自動修正
 	autocorrect = 1
-[interactive]
-	diffFilter = delta --color-only
 # Subcommands
 [commit]
 	template = ~/.config/git/message.txt
 [diff]
+	external = difft
 	algorithm = histogram
 	compactionHeuristic = true
 [init]
@@ -29,10 +29,6 @@
 [push]
 	default = current
 # Third party
-[delta]
-	hunk-header-style = omit
-	line-numbers = true
-	#side-by-side = true
 [ghq]
 	user = glyzinie
 	root = ~/.local/src

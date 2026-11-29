@@ -1,0 +1,49 @@
+# vim:ft=conf:
+
+term = xterm-256color
+
+# テーマ
+window-theme = dark
+theme = "light:TokyoNight Day, dark:TokyoNight Moon"
+
+# フォント設定
+font-family = "Maple Mono NF JP"
+font-size = 16
+
+# カーソル
+cursor-style = bar
+
+# バックグラウンド
+background-opacity = 0.72
+background-blur = 20
+
+# その他
+
+# 最後のウィンドウ終了でアプリを終了
+quit-after-last-window-closed = true
+
+# タイトルバー
+macos-titlebar-style = tabs
+
+# 色空間
+window-colorspace = display-p3
+
+# 自動更新
+auto-update = off
+
+# キー設定
+keybind = cmd+c=copy_to_clipboard:plain
+macos-option-as-alt = left
+
+# 通知
+notify-on-command-finish = unfocused
+notify-on-command-finish-action = no-bell,notify
+notify-on-command-finish-after = 10s
+
+# ウィンドウ設定
+adjust-cell-width = 1
+adjust-cell-height = 1
+window-padding-balance = equal
+
+# タイピング中にマウスカーソルを隠す
+mouse-hide-while-typing = true
