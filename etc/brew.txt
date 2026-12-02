@@ -1,6 +1,5 @@
 bun
 colima
-ctrld
 dart-sass
 difftastic
 docker

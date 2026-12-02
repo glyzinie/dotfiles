@@ -2,7 +2,6 @@
 appcleaner
 balenaetcher
 chatgpt
-cloudflare-warp
 discord
 font-line-seed-jp
 font-moralerspace-hw
